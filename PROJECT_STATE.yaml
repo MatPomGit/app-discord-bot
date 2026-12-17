@@ -1,18 +1,18 @@
 schema_version: 1
 template_version: "1.0.0"
 repository_type: app
-component_id: REPLACE_COMPONENT_ID
+component_id: app-discord-bot
 programme: null
-owner: REPLACE_OWNER
-updated: null
+owner: MatPomGit
+updated: "2026-12-17"
 lifecycle: scaffold
 evidence_status: not_run
 device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
 source_version: 0.1.0
-next_action: configure_component_and_run_scaffold_validator
+next_action: validate_bootstrap_and_implement_sheets
 blockers:
-  - replace_template_metadata
-  - run_local_tests
-  - verify_third_party_rights_and_release_approval
+  - generate_dependency_lockfile
+  - run_tests_and_review
+  - configure_runtime_credentials
