@@ -49,5 +49,9 @@ jobs:
         run: python -m mkdocs build --strict
       - name: Audit rendered public Pages
         run: python scripts/validate_pages.py --site-dir build/site
+      - name: Install PsyBot and test dependencies
+        run: python -m pip install -e . pytest ruff
+      - name: Run PsyBot lint
+        run: python -m ruff check src/desktop/psybot tests/test_psybot_config.py
       - name: Run unit, smoke and negative tests
         run: python -m unittest discover -s tests -v
