@@ -1,17 +1,7 @@
 # Przepływy i granice danych
 
-**Status: NOT_ASSESSED.** Wzorzec zawiera jedynie schemat syntetycznego zdarzenia; nie przetwarza danych uczestników.
+Discord uwierzytelnia wywołującego. CommandUI używa identyfikatora użytkownika, serwera i uprawnienia administratora przekazanych w interakcji. Żądania spoza skonfigurowanego serwera są odrzucane. Menu wiadomości pobiera jedynie tekst wskazanej wiadomości po interakcji z użytkownikiem. Formularz pozwala świadomie udostępnić tekst zespołowi; bot nie nasłuchuje treści kanałów.
 
-## Opis wymagany dla aplikacji
+Service sprawdza rolę z Members i dane w jednym przebiegu pod blokadą. SheetsStore zapisuje rekordy UUID i daty jako tekst. Czas operacji UTC; terminy i spotkania jako daty ISO. Dane i audyt mają jeden atomowy batchUpdate. AuditLog zawiera czas, aktora, rodzaj operacji i UUID, bez treści rekordu. Dane Google Sheets utrzymuje właściciel arkusza. Bez automatycznego kasowania, eksportu zbiorczego i retencji czasowej.
 
-Po dodaniu pierwszej ścieżki I/O udokumentuj:
-
-1. Źródło danych, podstawę pozyskania, identyfikator urządzenia lub sesji i format wejściowy.
-2. Granicę zaufania pomiędzy użytkownikiem, procesem aplikacji, lokalnym dyskiem, siecią, serwerem i usługą zewnętrzną, o ile występują.
-3. Kolejne przekształcenia, walidację, jednostki, znaczniki czasu, retencję i odbiorców.
-4. Transport, szyfrowanie, autoryzację, zakres zgód i proces usuwania danych.
-5. Kontrakt eksportu wraz z wersją oraz dowodem testu bez danych rzeczywistych.
-
-Nie przypisuj gotowości istniejącym jedynie w projekcie przepływom. Jeżeli funkcja jest offline, potwierdź brak ruchu sieciowego w rzeczywistym teście, zamiast zakładać go na podstawie konfiguracji. Dane i metadane uczestników przechowuj poza publicznym repozytorium.
-
-Spójne źródła: [Kontrakty](../contracts.md), [Prywatność](../privacy.md), [Model zagrożeń](../security/threat-model.md).
+Odpowiedzi są ephemeral; dłuższe szczegóły mogą być przekazane jako plik tekstowy. Udostępnienie zespołowi obejmuje wszystkie zarejestrowane osoby z rolą viewer lub wyższą. Administratorzy arkusza mają bezpośredni dostęp poza botem. Nie przechowujemy załączników ani sekretów użytkowników.

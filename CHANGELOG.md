@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 2026-12-18 (E3.0, źródło 1.0.0): moduły PsyBot, uprawnienia serwera i członków, pięć menu wiadomości, zapis danych z audytem oraz testy. Przejście z wersji 0.1.0 do schematu 1.x.x bez publikacji wydania.
+
 - 2026-11-29: doprecyzowano ARCHITECTURE.md, polecenia agentów i limity dokumentacji.
 
 - 2026-11-29: ROADMAP M0–M7, obliczanie postępu i walidacja CI.
@@ -26,3 +28,4 @@
 - W CI budowana i kontrolowana jest wynikowa witryna MkDocs bez publikacji.
 - Rozszerzono filtr poleceń agentowych i aktywnego HTML, walidację tytułu aplikacji oraz regresję negatywną.
 - Ustawienia rulesetu `main` wymagają odrębnej administracyjnej zmiany; automatyczny PASS nie oznacza approval ani merge.
+

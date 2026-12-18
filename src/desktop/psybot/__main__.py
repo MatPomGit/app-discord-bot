@@ -3,22 +3,26 @@ import logging
 import discord
 from discord.ext import commands
 
+from .commands import CommandUI, context_menus, workspace_groups
 from .config import Config
+from .service import Service
 from .sheets import SheetsStore
-from .tasks import task_group
+from .tasks import project_group, task_group
 
 
 class PsyBot(commands.Bot):
     def __init__(self, config: Config):
         super().__init__(command_prefix=commands.when_mentioned,
-                         intents=discord.Intents.none())
+                         intents=discord.Intents(guilds=True))
         self.config = config
 
     async def setup_hook(self):
         guild = discord.Object(id=self.config.guild_id)
         store = await SheetsStore.connect(self.config)
-        await store.initialize()
-        self.tree.add_command(task_group(store, guild.id), guild=guild)
+        await store.initialize(guild.id)
+        ui = CommandUI(Service(store), guild.id)
+        for command in [task_group(ui), project_group(ui), *workspace_groups(ui), *context_menus(ui)]:
+            self.tree.add_command(command, guild=guild)
         self.tree.copy_global_to(guild=guild)
         await self.tree.sync(guild=guild)
 
@@ -46,3 +50,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

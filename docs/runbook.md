@@ -1,18 +1,17 @@
 # Instrukcja operacyjna (runbook)
 
-**Stan: NOT_CONFIGURED.** Ten plik nie opisuje działającego serwisu ani dostępu do hosta.
+Status: NOT_DEPLOYED. Konfiguracja: [PsyBot](psybot-bootstrap.md).
 
-## Po pierwszym uruchomieniu aplikacji
+## Start i zatrzymanie
 
-Podaj zweryfikowane polecenia instalacji, uruchomienia i zatrzymania **jedynie na posiadanym lub zatwierdzonym środowisku**, identyfikator wersji, porty i logi bez danych wrażliwych. Opisz kryteria zdrowia aplikacji, typowe objawy usterek, diagnostykę tylko do odczytu, sposób backupu/odtworzenia, rollback, aktualizację zależności i właściciela kontaktu. Jeśli program jest aplikacją lokalną, nie twórz fikcyjnej procedury usługi systemowej.
+Uruchom `python run.py` lub `./run.sh`; alternatywnie `uv run python -m psybot`. Zatrzymaj Ctrl+C przed zmianą kodu lub arkusza. Nie uruchamiaj dwóch instancji. Instalacja runtime wymaga dostępu do pakietów Python i lokalnego środowiska; lockfile pozostaje do przygotowania.
 
-Przed każdą operacją modyfikującą środowisko sprawdź uprawnienia, właściwy SHA, izolację, możliwe działania uboczne i dostępność zasobów. Nie przerywaj obliczeń innych osób i nie udostępniaj prywatnych logów. Brak środowiska oznacza `NOT_RUN`.
+## Smoke test przed wdrożeniem
 
-Zobacz [instalację](installation.md), [wdrożenie](architecture/deployment.md), [wydania](releases.md) i [obsługę incydentów](security/incident-response.md).
+Użyj osobnego serwera i pustego arkusza testowego. Po synchronizacji sprawdź /psybot, zarejestruj członka, utwórz projekt i zadanie, podejmij zadanie, zmień status i odczytaj postęp. Zapisz testową wiadomość przez menu. Potwierdź zgodność rekordów i AuditLog. Użytkownik bez rejestracji nie powinien móc odczytać ani dodać danych. Weryfikuj bez rzeczywistych danych osobowych.
 
-## Uruchamianie Python
+## Diagnostyka i rollback
 
-`python run.py` tworzy lokalne `.venv`, instaluje zależności runtime z przypiętych manifestów (jeżeli są zadeklarowane) i przekazuje argumenty aplikacji. Kolejny start nie instaluje ponownie niezmienionych zależności. W szablonie dostosuj `ENTRY` i `REQUIREMENTS` do aplikacji. Python 3.11+, ewentualnie Git i dostęp do źródeł pakietów, pozostają wymaganiami wstępnymi. Przy awarii napraw przyczynę i ponów start; nie instaluj globalnie. Do czystego odtworzenia użyj nowego checkoutu lub odtwórz wyłącznie lokalne `.venv` po zabezpieczeniu danych.
+Błędy inicjalizacji: sprawdź dostęp konta usługi, identyfikator serwera, zgodność Config i nagłówków. Nie usuwaj ani automatycznie nie naprawiaj istniejących zakładek. Logi komend zawierają typ błędu bez payloadu. Nie publikuj tokenów i prywatnych logów. Po niejednoznacznym błędzie transportu sprawdź listę i audyt przed ponownym zapisem; nie ponawiaj automatycznie.
 
-
-Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt ma prawo wykonywania w Git i deleguje do `run.py`; argumenty CLI są przekazywane bez zmian. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.
+Przed aktualizacją zabezpiecz kopię arkusza i odnotuj aktualny SHA. Cofnij wersję przez zatrzymanie procesu i uruchomienie ostatniej potwierdzonej wersji; zachowaj kopię danych. Starsza wersja nie gwarantuje wymuszania nowych ról, więc nie uruchamiaj jej na dostępnym dla użytkowników serwerze bez oceny ryzyka. Przywracaj dane tylko po uzgodnieniu utraty późniejszych zapisów.
