@@ -4,15 +4,16 @@ repository_type: app
 component_id: app-discord-bot
 programme: null
 owner: MatPomGit
-updated: "2026-12-17"
+updated: "2026-12-18"
 lifecycle: scaffold
 evidence_status: not_run
 device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
-source_version: 0.1.0
-next_action: validate_bootstrap_and_implement_sheets
+source_version: 1.0.0
+next_action: validate_discord_and_sheets_in_test_environment
 blockers:
   - generate_dependency_lockfile
-  - run_tests_and_review
+  - complete_exact_sha_ci_and_independent_review
   - configure_runtime_credentials
+

@@ -4,6 +4,8 @@
 
 ```bash
 python -m pip install -r requirements-ci.txt
+python -m pip install -e . pytest ruff
+python -m ruff check src/desktop/psybot tests/test_psybot_*.py
 python scripts/validate_repository.py --phase scaffold
 python scripts/validate_documentation.py
 python -m pip check
@@ -23,3 +25,4 @@ Testy wykonuj w izolowanym środowisku, z minimalnymi uprawnieniami i bez ujawni
 ## Kontrola publicznej witryny
 
 CI buduje stronę statyczną bez publikacji: `python -m mkdocs build --strict` oraz `python scripts/validate_pages.py --site-dir site`. Sprawdza zgodność kodu z bieżącym SHA `pull_request.head.sha` (lub SHA zdarzenia push); poprawny test PR nie jest testem konfiguracji GitHub Pages ani zgodą na publikację.
+

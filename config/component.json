@@ -4,7 +4,7 @@
   "type": "app",
   "component_id": "app-discord-bot",
   "display_name": "PsyBot",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "release_status": "scaffold",
   "owner": "MatPomGit",
   "license_spdx": "Apache-2.0",
@@ -29,3 +29,4 @@
   "consumers": [],
   "related_msc_repositories": []
 }
+
