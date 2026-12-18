@@ -1,7 +1,7 @@
 """Single-process, serialized Google Sheets access."""
 import asyncio
 from collections.abc import Mapping
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 import gspread
@@ -87,7 +87,7 @@ class SheetsStore:
         title = title.strip()
         if not title or len(title) > 200:
             raise ValueError("Title must contain 1–200 characters")
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         record = {"id": str(uuid4()), "title": title, "description": description,
                   "priority": "normal", "status": "open", "created_at": now,
                   "updated_at": now, "source_url": source_url}
