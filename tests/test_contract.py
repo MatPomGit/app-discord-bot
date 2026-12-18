@@ -27,6 +27,14 @@ class ContractTests(unittest.TestCase):
         )
         return destination
 
+    def uninitialised_fixture(self, destination: Path) -> Path:
+        root = self.fixture(destination)
+        path = root / "config/component.json"
+        component = json.loads(path.read_text(encoding="utf-8"))
+        component["component_id"] = "REPLACE_APP_ID"
+        path.write_text(json.dumps(component), encoding="utf-8")
+        return root
+
     def test_scaffold_passes(self):
         self.assertEqual([], check(ROOT, "scaffold"))
 
@@ -175,13 +183,13 @@ class ContractTests(unittest.TestCase):
         citation_path = root / "CITATION.cff"
         citation_path.write_text(
             citation_path.read_text(encoding="utf-8")
-            .replace('title: "REPLACE_APP_TITLE"', 'title: "Example"'),
+            .replace('title: "PsyBot"', 'title: "Example"'),
             encoding="utf-8",
         )
         state = root / "PROJECT_STATE.yaml"
         state.write_text(state.read_text(encoding="utf-8")
-                         .replace("REPLACE_COMPONENT_ID", "app-example")
-                         .replace("REPLACE_OWNER", "Mateusz Pomianek")
+                         .replace("component_id: app-discord-bot", "component_id: app-example")
+                         .replace("owner: MatPomGit", "owner: Mateusz Pomianek")
                          .replace("release_status: not_released", "release_status: ready"),
                          encoding="utf-8")
         (root / "LICENSE").write_text(
@@ -264,7 +272,7 @@ class ContractTests(unittest.TestCase):
     def test_initializer_idempotent_and_coherent(self):
         from init_app import initialise
         with tempfile.TemporaryDirectory() as tmp:
-            root = self.fixture(Path(tmp))
+            root = self.uninitialised_fixture(Path(tmp))
             args = (root, "app-e4-fixture", "App E4 Fixture", "Mateusz Pomianek",
                     "https://github.com/MatPomGit/app-e4-fixture", "desktop", "Python 3.12")
             initialise(*args)
@@ -287,7 +295,7 @@ class ContractTests(unittest.TestCase):
         import os
         from init_app import initialise
         with tempfile.TemporaryDirectory() as tmp:
-            root = self.fixture(Path(tmp))
+            root = self.uninitialised_fixture(Path(tmp))
             paths = (
                 "config/component.json", "PROJECT_STATE.yaml", "CITATION.cff",
                 "README.md", "mkdocs.yml", "site/index.md",
@@ -319,7 +327,7 @@ class ContractTests(unittest.TestCase):
     def test_initializer_does_not_change_files_when_staging_fails(self):
         from init_app import initialise
         with tempfile.TemporaryDirectory() as tmp:
-            root = self.fixture(Path(tmp))
+            root = self.uninitialised_fixture(Path(tmp))
             before = (root / "config/component.json").read_bytes()
             args = (root, "app-e4-staging", "App Stage", "Mateusz Pomianek",
                     "https://github.com/MatPomGit/app-e4-staging",
@@ -333,7 +341,7 @@ class ContractTests(unittest.TestCase):
     def test_initializer_does_not_overwrite_existing_component(self):
         from init_app import initialise
         with tempfile.TemporaryDirectory() as tmp:
-            root = self.fixture(Path(tmp))
+            root = self.uninitialised_fixture(Path(tmp))
             args = (root, "app-first", "First", "Mateusz Pomianek",
                     "https://github.com/MatPomGit/app-first", "desktop", "Python 3.12")
             initialise(*args)
@@ -354,7 +362,7 @@ class ContractTests(unittest.TestCase):
             root = self.fixture(Path(tmp))
             p = root / "CITATION.cff"
             p.write_text(p.read_text(encoding="utf-8").replace(
-                'title: "REPLACE_APP_TITLE"', 'title: "Mismatched"'), encoding="utf-8")
+                'title: "PsyBot"', 'title: "Mismatched"'), encoding="utf-8")
             self.assertIn("CITATION: title/manifest mismatch", check(root))
 
     def test_release_unsupported_spdx_rejected(self):
@@ -433,7 +441,7 @@ class ContractTests(unittest.TestCase):
     def test_initializer_refuses_ready_project(self):
         from init_app import initialise
         with tempfile.TemporaryDirectory() as tmp:
-            root = self.fixture(Path(tmp))
+            root = self.uninitialised_fixture(Path(tmp))
             args = (root, "app-fixture", "App Fixture", "Mateusz Pomianek",
                     "https://github.com/MatPomGit/app-fixture", "desktop", "Python 3.12")
             initialise(*args)
